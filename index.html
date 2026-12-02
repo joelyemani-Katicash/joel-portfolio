@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Joël Yemani — Guy Idea</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: décalé, sûr de lui, punchline d'abord, preuves chiffrées juste après.
+   IDEA: une campagne d'affichage 4x3 dans les rues de Douala — chaque section est un panneau.
+   PICTURE: le portrait de Joël collé sur un panneau publicitaire, accroche géante, bandeau de chiffres qui défile.
+   COLOUR and TYPE: bleu électrique dominant, blanc papier, jaune taxi en accent ; Anton pour les accroches, Archivo pour le texte.
+   LAYOUT: panneau héros, bandeau chiffres, études de cas en grands panneaux alternés, mur de réalisations, parcours, contact. */
+:root{color-scheme:light dark;--blue:#2732F5;--blue-d:#1A22B8;--yel:#FFD400;--bg:light-dark(#ffffff,#0b0d24);--ink:light-dark(#0b0d24,#f3f3ff);--soft:light-dark(#eef0ff,#151842);--mute:light-dark(#4a4f73,#b4b8dc);--line:light-dark(#d9dcf5,#2a2e66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,5vw,52px)}
+h3{font-size:clamp(24px,2.6vw,32px)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+nav{position:sticky;top:0;z-index:20;background:var(--blue);color:#fff;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:12px max(5vw,16px)}
+nav b{font-family:Anton,sans-serif;font-weight:400;font-size:22px;letter-spacing:.5px;margin-inline-end:auto}
+nav a{text-decoration:none;font-weight:700;font-size:15px;padding:8px 0}
+nav a:hover{color:var(--yel)}
+nav .cta{background:var(--yel);color:#0b0d24;padding:8px 14px;border-radius:999px}
+nav .cta:hover{color:#0b0d24;background:#fff}
+/* HERO billboard */
+.hero{background:var(--blue);color:#fff;padding:clamp(28px,5vw,72px) max(5vw,16px) clamp(48px,7vw,96px);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:auto -10% -40% -10%;height:60%;background:radial-gradient(closest-side,rgba(255,212,0,.22),transparent)}
+.board{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero .kick{display:inline-block;background:var(--yel);color:#0b0d24;font-weight:800;padding:6px 12px;border-radius:4px;transform:rotate(-2deg);margin-bottom:18px}
+.hero h1{font-size:clamp(46px,7.4vw,104px);line-height:.98}
+.hero h1 span{color:var(--yel)}
+.hero p{font-size:clamp(17px,1.6vw,20px);max-width:36em;margin:22px 0 28px;color:#e6e8ff}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid currentColor}
+.btn.y{background:var(--yel);color:#0b0d24;border-color:var(--yel)}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.poster{position:relative;justify-self:center;width:min(100%,400px)}
+.poster .frame{background:#fff;padding:12px;border-radius:6px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55);transform:rotate(2.5deg)}
+.poster .frame>div{aspect-ratio:4/5;overflow:hidden;border-radius:3px;background:#dfe2ff}
+.poster img{width:100%;height:100%;object-fit:cover;object-position:top}
+.poster .legs{display:flex;justify-content:space-around;height:46px;margin-top:-4px}
+.poster .legs i{width:14px;background:linear-gradient(#0b0d24,#2a2f70);border-radius:0 0 3px 3px}
+.sticker{position:absolute;top:-18px;left:-22px;background:var(--yel);color:#0b0d24;font-family:Anton,sans-serif;font-size:17px;line-height:1.05;padding:10px;border-radius:50%;width:124px;height:124px;display:grid;place-items:center;text-align:center;transform:rotate(-12deg);box-shadow:0 10px 24px rgba(0,0,0,.3);z-index:2}
+.mail-line{margin-top:14px;font-size:14px;color:#cfd3ff}
+/* ticker */
+.ticker{background:var(--yel);color:#0b0d24;overflow:hidden;border-block:3px solid #0b0d24}
+.track{display:flex;width:max-content;animation:roll 42s linear infinite}
+.track span{font-family:Anton,sans-serif;font-size:clamp(20px,2.4vw,28px);padding:14px 28px;white-space:nowrap}
+.track span:after{content:"✦";margin-inline-start:28px;font-size:.7em;vertical-align:middle}
+@keyframes roll{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.track{animation:none;flex-wrap:wrap;width:auto}.btn:hover{transform:none}html{scroll-behavior:auto}}
+/* intro */
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:start}
+.intro .big{font-family:Anton,sans-serif;font-size:clamp(30px,3.6vw,46px);line-height:1.08}
+.intro .big em{font-style:normal;background:var(--yel);color:#0b0d24;padding:0 6px}
+.intro p{font-size:17px;color:var(--mute);margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{border:1.5px solid var(--line);padding:6px 12px;border-radius:999px;font-size:14px;font-weight:600}
+/* cases */
+.case{border-top:3px solid var(--ink);padding-block:clamp(36px,5vw,64px)}
+.case-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;align-items:baseline;margin-bottom:22px}
+.tag{font-weight:800;font-size:14px;color:var(--blue)}
+:root[data-theme=dark] .tag{color:var(--yel)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tag{color:var(--yel)}}
+.case-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(22px,4vw,56px)}
+.case.flip .case-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.case.flip .media{order:-1}
+.lede{font-size:18px;font-weight:500;margin:0 0 18px}
+.wins{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:12px}
+.wins li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:baseline;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.wins b{font-family:Anton,sans-serif;font-weight:400;font-size:28px;color:var(--blue);white-space:nowrap;min-width:3.6em}
+:root[data-theme=dark] .wins b{color:var(--yel)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .wins b{color:var(--yel)}}
+.wins span{font-size:15px;color:var(--mute)}
+.wins span strong{color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.links a{font-weight:700;font-size:14px;padding:10px 14px;border-radius:999px;background:var(--soft);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.links a:hover{background:var(--yel);color:#0b0d24}
+.media{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}
+.media .w{grid-column:1/-1}
+.media figure{margin:0;background:var(--soft);border-radius:10px;overflow:hidden;position:relative}
+.media figure img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;transition:transform .3s}
+.media figure img:hover{transform:scale(1.03)}
+.media figure.contain img{object-fit:contain;max-height:420px;margin:auto}
+.media figure.small{max-width:300px}
+.media video{width:100%;background:#000;aspect-ratio:16/9}
+.media figcaption{font-size:13px;color:var(--mute);padding:8px 12px}
+/* wall */
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px;margin-top:28px}
+.tile{background:var(--soft);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.tile h3{font-size:24px}
+.tile .n{font-family:Anton,sans-serif;font-size:34px;color:var(--blue);line-height:1}
+:root[data-theme=dark] .tile .n{color:var(--yel)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tile .n{color:var(--yel)}}
+.tile p{margin:0;font-size:15px;color:var(--mute)}
+.tile a{font-weight:700;font-size:14px;margin-top:auto;padding-top:6px}
+/* fame */
+.fame{background:#0b0d24;color:#fff}
+.fame-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0}
+.stats div{border:2px solid #343a8a;border-radius:12px;padding:16px}
+.stats b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(30px,4vw,46px);color:var(--yel);line-height:1}
+.stats span{font-size:14px;color:#b4b8dc}
+.fame .shot{justify-self:center;width:min(100%,280px);border-radius:16px;overflow:hidden;border:6px solid #23286b;cursor:zoom-in}
+.fame .links a{background:#1d2160;color:#fff}
+.fame .links a:hover{background:var(--yel);color:#0b0d24}
+/* timeline */
+.tl{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:9em minmax(0,1fr);gap:8px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.tl time{font-family:Anton,sans-serif;font-size:20px;color:var(--blue);white-space:nowrap}
+:root[data-theme=dark] .tl time{color:var(--yel)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tl time{color:var(--yel)}}
+.tl strong{font-size:18px}
+.tl p{margin:2px 0 0;color:var(--mute);font-size:15px}
+/* contact */
+.contact{background:var(--yel);color:#0b0d24;text-align:center}
+.contact h2{font-size:clamp(40px,7vw,88px);max-width:14ch;margin:0 auto 18px}
+.contact p{font-size:18px;max-width:34em;margin:0 auto 26px}
+.contact .btn{background:#0b0d24;color:#fff;border-color:#0b0d24}
+.contact .addr{font-weight:800;font-size:clamp(18px,2.4vw,26px);margin-top:18px;word-break:break-all}
+footer{background:#0b0d24;color:#9aa0d6;font-size:13px;padding:22px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+/* lightbox */
+dialog{border:0;padding:0;background:transparent;max-width:94vw;max-height:92vh}
+dialog::backdrop{background:rgba(8,10,30,.88)}
+dialog img{max-width:94vw;max-height:86vh;object-fit:contain;border-radius:8px}
+dialog button{position:fixed;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:var(--yel);font:800 22px Archivo,sans-serif;cursor:pointer}
+@media(max-width:860px){.board,.intro,.case-grid,.case.flip .case-grid,.fame-grid{grid-template-columns:minmax(0,1fr)}.case.flip .media{order:0}.poster{width:min(78%,340px)}.sticker{width:96px;height:96px;font-size:16px;left:-12px}}
+@media(max-width:600px){nav a:not(.cta){display:none}.stats{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:minmax(0,1fr)}.media{grid-template-columns:minmax(0,1fr)}.wins b{font-size:24px}}
+</style>
+</head>
+<body>
+<nav>
+  <b>Joël Yemani</b>
+  <a href="#cases">Réalisations</a>
+  <a href="#mur">Autres campagnes</a>
+  <a href="#parcours">Parcours</a>
+  <a class="cta" href="mailto:yemanijoel@gmail.com">M'écrire</a>
+</nav>
+
+<header class="hero">
+  <div class="board wrap">
+    <div>
+      <span class="kick">Responsable Growth · Neero</span>
+      <h1>Je vends des recos <span>pour vivre.</span></h1>
+      <p>Je suis le « Guy Idea » : concepteur-rédacteur devenu growth. Je transforme une fonctionnalité bancaire en sujet de conversation au marché de Nkoulouloun, et une conversation en téléchargements. Ma spécialité : la punchline et les produits grand public.</p>
+      <div class="btns">
+        <a class="btn y" href="mailto:yemanijoel@gmail.com?subject=On%20a%20un%20projet%20pour%20vous">Proposer un poste</a>
+        <a class="btn" href="#cases">Voir les preuves</a>
+      </div>
+      <div class="mail-line">yemanijoel@gmail.com</div>
+    </div>
+    <div class="poster">
+      <div class="sticker">Pubs qui<br>restent<br>depuis 2017</div>
+      <div class="frame"><div><img src="assets/joel.png" alt="Portrait de Joël Yemani"></div></div>
+      <div class="legs"><i></i><i></i></div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-label="Chiffres clés">
+  <div class="track" id="track"></div>
+</div>
+
+<section class="band">
+  <div class="intro wrap">
+    <div class="big">Un slogan qui reste dans les têtes <em>plus longtemps</em> que les chansons de Kocee.</div>
+    <div>
+      <p>Psychologue du consommateur de formation (Université de Dschang) et titulaire d'un Master Marketing Digital du Digital College Paris, j'ai fait mes armes chez Orange Cameroun, Prudential Beneficial, en agence (Matanga, DMA, Muse) et aujourd'hui chez Neero.</p>
+      <p>Ma méthode : une idée simple, une accroche qui claque, puis la data pour savoir si ça a marché. Je sais aussi trouver la bonne personne : je connais toujours quelqu'un qui connaît quelqu'un qui a ce qu'il nous faut.</p>
+      <div class="chips"><span>Growth hacking</span><span>Copywriting</span><span>Concept & DA</span><span>Influence</span><span>OOH / DOOH</span><span>Gamification</span><span>Satire & humour</span></div>
+    </div>
+  </div>
+</section>
+
+<main id="cases" class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2 style="margin-bottom:8px">Les panneaux qui ont marché</h2>
+    <p style="color:var(--mute);margin:0 0 28px">Une sélection de campagnes, avec les chiffres qui vont avec. Cliquez sur une image pour l'agrandir.</p>
+    <div id="caseList"></div>
+  </div>
+</main>
+
+<section id="mur" class="band" style="background:var(--soft)">
+  <div class="wrap">
+    <h2>Le mur des autres recos</h2>
+    <p style="color:var(--mute);margin:10px 0 0">Agences, freelance et missions : d'autres campagnes et leurs résultats.</p>
+    <div class="wall" id="wall"></div>
+  </div>
+</section>
+
+<section class="band fame">
+  <div class="fame-grid wrap">
+    <div>
+      <span class="kick" style="display:inline-block;background:var(--yel);color:#0b0d24;font-weight:800;padding:6px 12px;border-radius:4px;transform:rotate(-2deg)">Distinction</span>
+      <h2 style="margin-top:16px">Médiatude 2020 : page fun de l'année</h2>
+      <p style="color:#c9ccf0;font-size:17px;max-width:34em">Avant de vendre des recos, j'ai fait rire tout un pays : l'humour et la satire sont ma langue maternelle. Une communauté construite à la main, sans budget, uniquement avec des punchlines.</p>
+      <div class="stats">
+        <div><b>265K</b><span>abonnés sur X</span></div>
+        <div><b>170K</b><span>abonnés sur Facebook</span></div>
+        <div><b>50K</b><span>abonnés sur Instagram</span></div>
+      </div>
+      <div class="links">
+        <a href="https://www.facebook.com/share/1EMBcnr5Bs/?mibextid=wwXIfr">Publication Facebook ↗</a>
+        <a href="https://www.facebook.com/share/18TZiXVNKf/?mibextid=wwXIfr">Autre publication ↗</a>
+      </div>
+    </div>
+    <img class="shot" src="assets/mediatude.jpg" alt="Nomination Médiatude, Awards des médias, catégorie Fun page de l'année" data-zoom>
+  </div>
+</section>
+
+<section id="parcours" class="band">
+  <div class="wrap">
+    <h2>L'expérience a nourri la compétence</h2>
+    <ol class="tl" id="tl"></ol>
+  </div>
+</section>
+
+<section class="band contact">
+  <h2>Votre produit mérite qu'on en parle.</h2>
+  <p>Vous recrutez dans les télécoms ou la fintech et vous cherchez quelqu'un qui écrit pour le grand public et mesure les résultats ? Écrivez-moi, je réponds vite.</p>
+  <a class="btn" href="mailto:yemanijoel@gmail.com?subject=Opportunit%C3%A9%20Growth%20%2F%20Marketing">Écrire à Joël</a>
+  <div class="addr">yemanijoel@gmail.com</div>
+</section>
+
+<footer><span>© Joël Emeric Yemani · Douala, Cameroun</span><span>Fait avec des idées, du café et de la data.</span></footer>
+
+<dialog id="lb"><button type="button" aria-label="Fermer" id="lbx">✕</button><img id="lbi" alt=""></dialog>
+
+<script>
+{
+const ticks=["+35 % d'adoption des nouvelles fonctionnalités Neero","−20 % de coût d'acquisition","42 % d'ouverture sur les push","+18 % de rétention à J+30","+300 000 vues pour le Marathon de l'Épargne","2,5 M de vues organiques avec AdInfluence","+2 M de consommateurs touchés en OOH","72 % de mémorisation pour le spot YoGoo","265K abonnés sur X"];
+document.getElementById('track').innerHTML=[...ticks,...ticks].map(t=>`<span>${t}</span>`).join('');
+
+const img=(src,alt,cls='')=>`<figure class="${cls}"><img src="assets/${src}" alt="${alt}" loading="lazy" data-zoom></figure>`;
+const vid=(src,poster,cap,cls='w')=>`<figure class="${cls}"><video controls preload="none" playsinline poster="assets/${poster}"><source src="assets/${src}" type="video/mp4"></video><figcaption>${cap}</figcaption></figure>`;
+
+const cases=[
+ {tag:"Neero · Banque digitale · Depuis février 2024",t:"Faire d'une néobanque un sujet de conversation",
+  lede:"Responsable de la stratégie de contenu et des astuces de croissance : campagnes, copywriting, gamification et influence pour Pay2See, PayMe, Vault, Chat&Pay et Yara.",
+  wins:[["+35 %","d'adoption des nouvelles fonctionnalités grâce à <strong>5 campagnes d'acquisition multicanales</strong>, avec un CAC en baisse de 20 %."],["42 %","d'ouverture moyenne sur les push, grâce à <strong>150 scénarios de messages automatisés</strong> (push, SMS, Telegram, WhatsApp), et +18 % de rétention à J+30."],["+4 000","coffres d'épargne Vault ouverts pendant le <strong>Grand Marathon de l'Épargne</strong> : 30 micro-influenceurs et +300 000 vues cumulées."],["+45 %","de fréquence de dépôt hebdomadaire et +60 % de volume d'épargne grâce à la <strong>mécanique d'épargne gamifiée</strong>."],["+5 500","leads qualifiés et +50 000 impressions organiques sur 5 événements (Flash Talks, Foires Made in Cameroon)."],["65 %","de watch-time pour les <strong>4 spots vidéo 3D par semaine</strong> sur les cartes, avec un CTR 2,5 fois supérieur aux formats statiques."]],
+  media:vid("neero-visa.mp4","neero-visa-poster.jpg","Présentation de la carte Visa Neero")+vid("neero-reconquete.mp4","neero-reconquete-poster.jpg","Campagne « Reconquête » : « Nous avons écouté »")+`<figure class="w"><video autoplay muted loop playsinline src="assets/neero-visa-loop.mp4"></video><figcaption>Boucle 3D de la carte Visa pour les réseaux sociaux</figcaption></figure>`},
+ {tag:"AdInfluence · Co-fondateur, concepteur produit",t:"Payer les créateurs à la performance, pas à la promesse",
+  lede:"Une plateforme de marketing d'influence (adinfluence.net) où les marques ne paient que sur des résultats vérifiés : vues, clics, conversions.",
+  wins:[["−60 %","de temps de déploiement d'une campagne pour les annonceurs, grâce à l'UX/UI et à la plateforme web que j'ai conçues."],["500","nano et micro-créateurs recrutés, avec validation automatique et paiement Mobile Money : <strong>plus de 10 M FCFA reversés</strong>."],["2,5 M","de vues organiques sur 5 campagnes (MTN, Burger Street 237, Neero, Roam) : 6,5 % d'engagement et un CPV 40 % moins cher que l'OOH classique."],["75 %","des annonceurs reviennent, grâce au tracking en temps réel."]],
+  links:[["adinfluence.net ↗","https://adinfluence.net"]],
+  media:vid("adinfluence-demo.mp4","adinfluence-demo-poster.jpg","Démo : onboarding d'un créateur sur la campagne MTN")+img("roam-usdt.jpg","Visuel Roam : dépôts USDT, USDC et PYUSD gratuits")+img("roam-xaf.jpg","Visuel Roam : convertissez vos cryptomonnaies en XAF")},
+ {tag:"Matanga Agency · Concepteur-rédacteur · 2023–2024",t:"FrieslandCampina : « Mieux que du yaourt »",
+  lede:"Accroches OOH et DOOH pour Bonnet Rouge, Peak et YoGoo en Côte d'Ivoire, scénario et direction de plateau des spots, et accroche de l'affichage Phosphatine.",
+  wins:[["40","panneaux en Côte d'Ivoire, pour une audience estimée à <strong>+2 millions de consommateurs par jour</strong>."],["72 %","de mémorisation publicitaire aux pré-tests pour <strong>3 spots TV/digital et 5 spots radio</strong> YoGoo."],["100 %","des délais et du budget tenus en pré-production : +40 talents castés et 15 lieux repérés."]],
+  links:[["Voir le spot Bonnet Rouge ↗","https://www.bonnetrougecatalogue.com/wp-content/uploads/2020/02/FILM-BONNET-ROUGE-110319-FINAL.mp4"]],
+  media:img("yogoo-banner.jpg","Bannière Bonnet Rouge YoGoo, Mieux que du yaourt","w")+img("yogoo-plan.jpg","Plan d'image 1 du spot YoGoo")+img("yogoo-shooting.jpg","Images du shooting Bonnet Rouge")+img("phosphatine.jpg","Affiche Phosphatine : Une maman forte, un enfant fort","w contain")},
+ {tag:"Find My Method · Programme ONU Femmes",t:"Parler contraception sans faire la morale",
+  lede:"Direction artistique avec 4 illustrateurs et 15 articles de blog éducatifs : un sujet tabou, traité avec un ton léger qui donne envie de partager.",
+  wins:[["+45 000","lectures uniques des articles du blog."],["3 min 30","de temps de lecture moyen, un bon signe d'attention sur un sujet sensible."]],
+  media:img("fmm-options.jpg","Illustration Find My Method : je connais 18 options pour éviter une grossesse")+img("fmm-journee.jpg","Illustration Find My Method : journée mondiale")},
+ {tag:"Événementiel & marques grand public · Freelance",t:"Remplir les salles et les fan-zones",
+  lede:"Concerts BetMOMO, Tiakola et MAXIT / Société Générale, Blue by CAMTEL, Yango, Express Exchange, Send My Packet : billetterie, lancements d'offres et notoriété.",
+  wins:[["+15","activations digitales et événementielles."],["+2 M","d'impressions cumulées et +30 000 participants ou utilisateurs engagés."]],
+  media:img("betmomo-didib.jpg","Affiche Xmas Festival powered by BetMOMO avec Didi B")+`<figure><div style="padding:22px;display:grid;gap:10px;height:100%;align-content:center"><b style="font-family:Anton,sans-serif;font-size:26px;font-weight:400;line-height:1.1">Canal+ · série « Kongossa Bar »</b><span style="color:var(--mute);font-size:15px">Campagne sur X pour le lancement de la série.</span><div class="links"><a href="https://x.com/yemargent/status/1356689857549111297">Voir la campagne ↗</a><a href="https://x.com/yemargent/status/1600932130233516032/photo/1">Autre post ↗</a></div></div></figure>`},
+ {tag:"Prudential Beneficial Assurance · Assistant marketing · 2019–2022",t:"Assureur officiel de la CAN 2021",
+  lede:"Visibilité de la marque dans les stades et les fan-zones de la CAN TotalEnergies 2021, suivi du budget sponsoring et lancement de DUO Flex et de l'application PLUSE.",
+  wins:[["5 000","contacts directs récoltés sur 4 stades et fan-zones."],["6 Mds","de FCFA de budget annuel de sponsoring et de partenariats suivis."],["+10 000","téléchargements de PLUSE et +1 200 souscriptions DUO Flex en 3 mois."]],
+  media:img("prudential-can.jpg","Prudential, assureur officiel de la CAN Cameroun 2021","small")+img("prudential-team.jpg","Équipe Prudential en activation terrain","small")}
+];
+document.getElementById('caseList').innerHTML=cases.map((c,i)=>`<article class="case${i%2?' flip':''}">
+ <div class="case-head"><h2>${c.t}</h2><span class="tag">${c.tag}</span></div>
+ <div class="case-grid"><div><p class="lede">${c.lede}</p><ul class="wins">${c.wins.map(w=>`<li><b>${w[0]}</b><span>${w[1]}</span></li>`).join('')}</ul>${c.links?`<div class="links">${c.links.map(l=>`<a href="${l[1]}">${l[0]}</a>`).join('')}</div>`:''}</div>
+ <div class="media">${c.media}</div></div></article>`).join('');
+
+const wall=[
+ ["Orange Cameroun","+25 000","abonnés inactifs réengagés grâce à la réactivation de +8 communautés et campagnes dormantes, livrées à 100 % dans les délais."],
+ ["Orange × AG Partner","+40 %","d'engagement sur les réseaux sociaux grâce aux formats visuels co-créés avec l'agence AG Partner."],
+ ["Orange · Social listening","−35 %","de temps de traitement des crises en ligne, grâce à 24 rapports mensuels d'analyse de sentiment."],
+ ["Orange Money · Archivage","−60 %","de temps de recherche documentaire après la numérisation de +10 000 dossiers."],
+ ["AG Partner & McCann · Orange Pulse","> 75 %","de rétention des abonnés aux services à valeur ajoutée, avec +300 SMS, push et blagues du jour rédigés."],
+ ["Union Européenne · GATEWAY","+8 000","interactions qualifiées autour des programmes jeunesse : 12 formats éditoriaux et relais d'influence, +2 050 000 jeunes touchés."],
+ ["Ambelia pour Beaufort","6,8 %","d'engagement moyen : 25 micro-influenceurs, 40 vidéos et +500 000 impressions."],
+ ["Paysika","−22 %","de coût par inscription vérifiée (KYC) sur 20 campagnes d'acquisition."],
+ ["Agence DMA · Chef d'agence","10 M FCFA","de chiffre d'affaires annuel sur 5 comptes clés (SIGA IT, GIMA Bambot, Educassist, Pizza Light, Seven Academy), avec 70 % de renouvellement. J'encadrais une équipe de 7 personnes.","https://gimabambot-mt.com/fr/","Site GIMA Bambot ↗"],
+ ["DMA · Prospection","+35 %","de croissance du portefeuille : 2 nouveaux contrats annuels signés, et une marge opérationnelle améliorée de 15 %."],
+ ["Agence Muse · Canal+, Savana Finance, Owakpa","+50 %","de leads qualifiés et +30 % d'abonnés en moyenne en 6 mois sur 3 marques internationales."]
+];
+document.getElementById('wall').innerHTML=wall.map(w=>`<div class="tile"><span class="tag">${w[0]}</span><span class="n">${w[1]}</span><p>${w[2]}</p>${w[3]?`<a href="${w[3]}">${w[4]}</a>`:''}</div>`).join('');
+
+const tl=[
+ ["Depuis 2024","Neero Bank","Responsable de la stratégie de contenu et du growth"],
+ ["Depuis 2020","Freelance & consulting","Concepteur, stratège et influence : UE, ONU Femmes, Orange, BetMOMO, Yango…"],
+ ["En parallèle","AdInfluence","Co-fondateur et concepteur produit"],
+ ["2023–2024","Matanga Agency","Concepteur-rédacteur : FrieslandCampina, Phosphatine"],
+ ["2023","Agence DMA","Chef d'agence"],
+ ["2019–2022","Prudential Beneficial Assurance","Assistant marketing"],
+ ["2019","Agence Muse","Social media strategist"],
+ ["2017–2019","Orange Cameroun","Social manager junior et archivage numérique"],
+ ["Formation","Digital College Paris · Université de Dschang","Master Marketing digital, e-commerce et social media (2019) · Master 1 Psychologie du consommateur (2017)"]
+];
+document.getElementById('tl').innerHTML=tl.map(r=>`<li><time>${r[0]}</time><div><strong>${r[1]}</strong><p>${r[2]}</p></div></li>`).join('');
+
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');
+document.addEventListener('click',e=>{const t=e.target.closest('[data-zoom]');if(!t)return;lbi.src=t.src;lbi.alt=t.alt;try{lb.showModal()}catch(_){}});
+document.getElementById('lbx').addEventListener('click',()=>lb.close());
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+}
+</script>
+</body>
+</html>
