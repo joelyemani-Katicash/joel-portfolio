@@ -161,7 +161,7 @@ dialog button{position:fixed;top:14px;right:14px;width:48px;height:48px;border-r
     </div>
     <div class="poster">
       <div class="sticker">Pubs qui<br>restent<br>depuis 2017</div>
-      <div class="frame"><div><img src="assets/joel.png" alt="Portrait de Joël Yemani"></div></div>
+      <div class="frame"><div><img src="joel.png" alt="Portrait de Joël Yemani"></div></div>
       <div class="legs"><i></i><i></i></div>
     </div>
   </div>
@@ -214,7 +214,7 @@ dialog button{position:fixed;top:14px;right:14px;width:48px;height:48px;border-r
         <a href="https://www.facebook.com/share/18TZiXVNKf/?mibextid=wwXIfr">Autre publication ↗</a>
       </div>
     </div>
-    <img class="shot" src="assets/mediatude.jpg" alt="Nomination Médiatude, Awards des médias, catégorie Fun page de l'année" data-zoom>
+    <img class="shot" src="mediatude.jpg" alt="Nomination Médiatude, Awards des médias, catégorie Fun page de l'année" data-zoom>
   </div>
 </section>
 
@@ -241,14 +241,14 @@ dialog button{position:fixed;top:14px;right:14px;width:48px;height:48px;border-r
 const ticks=["+35 % d'adoption des nouvelles fonctionnalités Neero","−20 % de coût d'acquisition","42 % d'ouverture sur les push","+18 % de rétention à J+30","+300 000 vues pour le Marathon de l'Épargne","2,5 M de vues organiques avec AdInfluence","+2 M de consommateurs touchés en OOH","72 % de mémorisation pour le spot YoGoo","265K abonnés sur X"];
 document.getElementById('track').innerHTML=[...ticks,...ticks].map(t=>`<span>${t}</span>`).join('');
 
-const img=(src,alt,cls='')=>`<figure class="${cls}"><img src="assets/${src}" alt="${alt}" loading="lazy" data-zoom></figure>`;
-const vid=(src,poster,cap,cls='w')=>`<figure class="${cls}"><video controls preload="none" playsinline poster="assets/${poster}"><source src="assets/${src}" type="video/mp4"></video><figcaption>${cap}</figcaption></figure>`;
+const img=(src,alt,cls='')=>`<figure class="${cls}"><img src="${src}" alt="${alt}" loading="lazy" data-zoom></figure>`;
+const vid=(src,poster,cap,cls='w')=>`<figure class="${cls}"><video controls preload="none" playsinline poster="${poster}"><source src="${src}" type="video/mp4"></video><figcaption>${cap}</figcaption></figure>`;
 
 const cases=[
  {tag:"Neero · Banque digitale · Depuis février 2024",t:"Faire d'une néobanque un sujet de conversation",
   lede:"Responsable de la stratégie de contenu et des astuces de croissance : campagnes, copywriting, gamification et influence pour Pay2See, PayMe, Vault, Chat&Pay et Yara.",
   wins:[["+35 %","d'adoption des nouvelles fonctionnalités grâce à <strong>5 campagnes d'acquisition multicanales</strong>, avec un CAC en baisse de 20 %."],["42 %","d'ouverture moyenne sur les push, grâce à <strong>150 scénarios de messages automatisés</strong> (push, SMS, Telegram, WhatsApp), et +18 % de rétention à J+30."],["+4 000","coffres d'épargne Vault ouverts pendant le <strong>Grand Marathon de l'Épargne</strong> : 30 micro-influenceurs et +300 000 vues cumulées."],["+45 %","de fréquence de dépôt hebdomadaire et +60 % de volume d'épargne grâce à la <strong>mécanique d'épargne gamifiée</strong>."],["+5 500","leads qualifiés et +50 000 impressions organiques sur 5 événements (Flash Talks, Foires Made in Cameroon)."],["65 %","de watch-time pour les <strong>4 spots vidéo 3D par semaine</strong> sur les cartes, avec un CTR 2,5 fois supérieur aux formats statiques."]],
-  media:vid("neero-visa.mp4","neero-visa-poster.jpg","Présentation de la carte Visa Neero")+vid("neero-reconquete.mp4","neero-reconquete-poster.jpg","Campagne « Reconquête » : « Nous avons écouté »")+`<figure class="w"><video autoplay muted loop playsinline src="assets/neero-visa-loop.mp4"></video><figcaption>Boucle 3D de la carte Visa pour les réseaux sociaux</figcaption></figure>`},
+  media:vid("neero-visa.mp4","neero-visa-poster.jpg","Présentation de la carte Visa Neero")+vid("neero-reconquete.mp4","neero-reconquete-poster.jpg","Campagne « Reconquête » : « Nous avons écouté »")+`<figure class="w"><video autoplay muted loop playsinline src="neero-visa-loop.mp4"></video><figcaption>Boucle 3D de la carte Visa pour les réseaux sociaux</figcaption></figure>`},
  {tag:"AdInfluence · Co-fondateur, concepteur produit",t:"Payer les créateurs à la performance, pas à la promesse",
   lede:"Une plateforme de marketing d'influence (adinfluence.net) où les marques ne paient que sur des résultats vérifiés : vues, clics, conversions.",
   wins:[["−60 %","de temps de déploiement d'une campagne pour les annonceurs, grâce à l'UX/UI et à la plateforme web que j'ai conçues."],["500","nano et micro-créateurs recrutés, avec validation automatique et paiement Mobile Money : <strong>plus de 10 M FCFA reversés</strong>."],["2,5 M","de vues organiques sur 5 campagnes (MTN, Burger Street 237, Neero, Roam) : 6,5 % d'engagement et un CPV 40 % moins cher que l'OOH classique."],["75 %","des annonceurs reviennent, grâce au tracking en temps réel."]],
